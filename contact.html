@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Savariya Bangles & Novelty</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        rosegold: '#B76E79',
+                        dark: '#1A1A1A',
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#FCFBFA] text-dark min-h-screen flex flex-col pt-0">
+    <!-- Header -->
+    <header class="w-full bg-white shadow-sm z-50 sticky top-0 py-4"></header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 lg:px-8 py-12">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h1 class="text-4xl md:text-5xl font-playfair font-bold text-dark mb-4">Contact Our Concierge</h1>
+            <p class="text-gray-500 font-medium">Have a question about our exquisite bangles, custom sizing, or orders? Get in touch with our luxury service team.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
+            <!-- Contact Info & Map -->
+            <div class="space-y-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gold/10 space-y-6">
+                    <h3 class="font-playfair text-2xl font-bold text-dark border-b border-gold/10 pb-4">Our Boutique Details</h3>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold shrink-0 mt-1">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-dark">Boutique Address</h4>
+                            <p class="text-gray-500 text-sm mt-1">Savariya Bangles & Novelty, Jewel Court, New York, NY 10001</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold shrink-0 mt-1">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-dark">Phone & WhatsApp</h4>
+                            <p class="text-gray-500 text-sm mt-1">+1 (555) 728-2749</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold shrink-0 mt-1">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-dark">Email Inquiries</h4>
+                            <p class="text-gray-500 text-sm mt-1">concierge@savariya.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map Placeholder -->
+                <div class="h-[280px] bg-gray-200 rounded-2xl overflow-hidden border border-gold/10 relative shadow-sm">
+                    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://api.mapbox.com/styles/v1/mapbox/streets-v11/static/-74.0060,40.7128,12,0/600x300?access_token=mock');">
+                        <div class="absolute inset-0 bg-dark/20 flex items-center justify-center">
+                            <div class="bg-white/95 px-6 py-3 rounded-full shadow-lg border border-gold/20 flex items-center gap-2">
+                                <i class="fa-solid fa-map-pin text-gold"></i>
+                                <span class="text-xs font-bold text-dark tracking-wide">VISIT SAVARIYA NY BOUTIQUE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-white p-10 rounded-2xl shadow-xl border border-gold/10">
+                <h3 class="font-playfair text-3xl font-bold text-dark mb-6">Send A Message</h3>
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Thank you for contacting Savariya. Our boutique manager will get back to you shortly.');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">First Name</label>
+                            <input type="text" placeholder="John" required class="w-full border-b border-gray-200 py-2.5 outline-none focus:border-gold transition-colors bg-transparent text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Last Name</label>
+                            <input type="text" placeholder="Doe" required class="w-full border-b border-gray-200 py-2.5 outline-none focus:border-gold transition-colors bg-transparent text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Email Address</label>
+                        <input type="email" placeholder="john.doe@example.com" required class="w-full border-b border-gray-200 py-2.5 outline-none focus:border-gold transition-colors bg-transparent text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Subject</label>
+                        <input type="text" placeholder="Product sizing / Shipping inquiry" required class="w-full border-b border-gray-200 py-2.5 outline-none focus:border-gold transition-colors bg-transparent text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Your Message</label>
+                        <textarea placeholder="Describe your inquiry in detail..." rows="4" required class="w-full border-b border-gray-200 py-2.5 outline-none focus:border-gold transition-colors bg-transparent text-sm resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-dark text-white hover:bg-gold py-4 rounded-xl font-bold uppercase tracking-widest text-xs transition-colors shadow-lg shadow-dark/10">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer></footer>
+
+    <script src="store.js"></script>
+</body>
+</html>

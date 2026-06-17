@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | SAVARIYA BANGLES & NOVELTY</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { DEFAULT: '#D4AF37', light: '#F3E5AB', dark: '#AA8C2C', },
+                        dark: '#1A1A1A',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+    <!-- Header -->
+    <header class="w-full bg-white shadow-sm z-50 sticky top-0 py-4">
+        <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-playfair font-bold text-gradient-gold tracking-widest uppercase">Savariya</a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="index.html" class="text-dark hover:text-gold text-sm font-medium uppercase tracking-wide">Home</a>
+                <a href="shop.html" class="text-dark hover:text-gold text-sm font-medium uppercase tracking-wide">Shop</a>
+                <a href="wishlist.html" class="text-dark hover:text-gold text-lg"><i class="fa-regular fa-heart"></i></a>
+                <a href="cart.html" class="text-dark hover:text-gold text-lg"><i class="fa-solid fa-shopping-bag"></i></a>
+                <a href="login.html" class="text-dark hover:text-gold text-lg"><i class="fa-regular fa-user"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 lg:px-8 py-12 flex flex-col items-center justify-center">
+        <div class="bg-white p-8 rounded-xl shadow border border-gray-100 w-full max-w-xl">
+            <h1 class="text-3xl font-playfair font-bold mb-6 text-center text-gradient-gold">Track Your Order</h1>
+            
+            <!-- Tracking Search Bar -->
+            <div class="flex gap-2 mb-8">
+                <input type="text" id="order-id-input" placeholder="Enter Order ID (e.g. ORD12345)" class="flex-grow border border-gray-200 rounded px-4 py-2 text-sm focus:border-gold focus:outline-none">
+                <button id="track-btn" class="btn-gold px-6 py-2 rounded text-sm font-bold uppercase tracking-wider">Track</button>
+            </div>
+
+            <!-- Order Basic Details -->
+            <div id="order-info"></div>
+
+            <!-- Timeline -->
+            <div id="timeline" class="flex flex-col ml-4">
+                <!-- Timeline elements injected here -->
+            </div>
+            
+            <div class="mt-8 text-center border-t pt-4">
+                <a href="dashboard.html" class="text-gold font-bold hover:underline">Back to Dashboard</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="store.js"></script>
+    <script src="tracking.js"></script>
+</body>
+</html>

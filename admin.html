@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SAVARIYA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { DEFAULT: '#D4AF37', light: '#F3E5AB', dark: '#AA8C2C', },
+                        dark: '#1A1A1A',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+    <header class="bg-dark text-white p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold uppercase tracking-widest text-gold">Savariya Admin</h1>
+        <a href="index.html" class="text-sm hover:text-gold">View Store</a>
+    </header>
+
+    <main class="flex-grow p-8 flex gap-8">
+        <!-- Add Product Form -->
+        <div class="w-1/3 bg-white p-6 rounded shadow border">
+            <h2 class="text-lg font-bold mb-4">Add Product</h2>
+            <form id="add-product-form" class="space-y-4">
+                <input type="text" id="p-name" placeholder="Product Name" required class="w-full border p-2 rounded text-sm">
+                <input type="number" id="p-price" placeholder="Original Price" required class="w-full border p-2 rounded text-sm">
+                <input type="number" id="p-discount" placeholder="Discount Price" required class="w-full border p-2 rounded text-sm">
+                <select id="p-category" class="w-full border p-2 rounded text-sm">
+                    <option value="Glass Bangles">Glass Bangles</option>
+                    <option value="Bridal Chuda">Bridal Chuda</option>
+                    <option value="Jewellery">Jewellery</option>
+                    <option value="Cosmetics">Cosmetics</option>
+                </select>
+                <input type="text" id="p-sub" placeholder="Subcategory" class="w-full border p-2 rounded text-sm">
+                <input type="text" id="p-color" placeholder="Color (e.g. Red)" required class="w-full border p-2 rounded text-sm">
+                <input type="text" id="p-sizes" placeholder="Sizes (comma separated)" class="w-full border p-2 rounded text-sm">
+                
+                <!-- Meta AI Image Generator Panel -->
+                <div class="border border-blue-500/20 bg-gradient-to-br from-blue-50/50 to-indigo-50/30 p-4 rounded-xl space-y-3 shadow-sm relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-500 opacity-20 blur-xl"></div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-cyan-400 via-blue-500 to-purple-600 animate-pulse"></div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-950">Generate with Meta AI</label>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="ai-prompt" placeholder="e.g. Red kashmiri glass bangles set with gold ghungroo kadas..." class="w-full border border-gray-200 focus:border-indigo-400 p-2.5 text-xs rounded-lg bg-white outline-none transition-colors">
+                        <button type="button" id="btn-ai-gen" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold px-4 py-2.5 text-xs rounded-lg uppercase tracking-wider whitespace-nowrap transition-all shadow-md shadow-blue-500/10">Generate</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[9px] font-bold text-gray-500 uppercase tracking-wide">Front View</label>
+                            <input type="text" id="p-img-front" required class="w-full border border-gray-200 p-1.5 text-xs rounded bg-white font-mono text-gray-400 truncate">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-gray-500 uppercase tracking-wide">Back View</label>
+                            <input type="text" id="p-img-back" required class="w-full border border-gray-200 p-1.5 text-xs rounded bg-white font-mono text-gray-400 truncate">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-gray-500 uppercase tracking-wide">Side View</label>
+                            <input type="text" id="p-img-side" required class="w-full border border-gray-200 p-1.5 text-xs rounded bg-white font-mono text-gray-400 truncate">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] font-bold text-gray-500 uppercase tracking-wide">Zoom View</label>
+                            <input type="text" id="p-img-zoom" required class="w-full border border-gray-200 p-1.5 text-xs rounded bg-white font-mono text-gray-400 truncate">
+                        </div>
+                    </div>
+                    <!-- Previews -->
+                    <div id="ai-previews" class="grid grid-cols-4 gap-2 mt-3 hidden">
+                        <div class="relative group">
+                            <img id="prev-front" class="w-full h-12 object-cover border border-gray-200 rounded-lg shadow-sm">
+                            <span class="absolute bottom-0 inset-x-0 text-[8px] bg-black/60 text-white text-center rounded-b-lg py-0.5">Front</span>
+                        </div>
+                        <div class="relative group">
+                            <img id="prev-back" class="w-full h-12 object-cover border border-gray-200 rounded-lg shadow-sm">
+                            <span class="absolute bottom-0 inset-x-0 text-[8px] bg-black/60 text-white text-center rounded-b-lg py-0.5">Back</span>
+                        </div>
+                        <div class="relative group">
+                            <img id="prev-side" class="w-full h-12 object-cover border border-gray-200 rounded-lg shadow-sm">
+                            <span class="absolute bottom-0 inset-x-0 text-[8px] bg-black/60 text-white text-center rounded-b-lg py-0.5">Side</span>
+                        </div>
+                        <div class="relative group">
+                            <img id="prev-zoom" class="w-full h-12 object-cover border border-gray-200 rounded-lg shadow-sm">
+                            <span class="absolute bottom-0 inset-x-0 text-[8px] bg-black/60 text-white text-center rounded-b-lg py-0.5">Zoom</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-white font-bold py-2.5 rounded uppercase tracking-widest text-xs">Add Product</button>
+            </form>
+        </div>
+
+        <!-- Product List -->
+        <div class="w-2/3 bg-white p-6 rounded shadow border">
+            <h2 class="text-lg font-bold mb-4">Manage Products</h2>
+            <div class="overflow-y-auto h-[600px]">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="p-2">Image</th>
+                            <th class="p-2">Name</th>
+                            <th class="p-2">Category</th>
+                            <th class="p-2">Price</th>
+                            <th class="p-2">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="product-list">
+                        <!-- JS injected -->
+                    </tbody>
+                </table>
+            </div>
+            <button onclick="resetData()" class="mt-4 text-red-500 hover:underline text-sm">Reset All Data</button>
+        </div>
+    </main>
+
+    <script src="store.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const renderList = () => {
+                const tbody = document.getElementById('product-list');
+                const products = Store.getProducts();
+                tbody.innerHTML = '';
+                products.forEach(p => {
+                    let firstImg = '';
+                    if (p.images) {
+                        if (Array.isArray(p.images)) {
+                            firstImg = p.images[0];
+                        } else if (typeof p.images === 'object') {
+                            const firstColorKey = Object.keys(p.images)[0];
+                            firstImg = p.images[firstColorKey][0];
+                        }
+                    }
+                    tbody.innerHTML += `
+                        <tr class="border-b">
+                            <td class="p-2"><img src="${firstImg}" class="w-12 h-12 object-cover rounded"></td>
+                            <td class="p-2 font-bold">${p.name}</td>
+                            <td class="p-2">${p.category}</td>
+                            <td class="p-2 text-gold font-bold">₹${p.discountPrice}</td>
+                            <td class="p-2">
+                                <button onclick="deleteProd('${p.id}')" class="text-red-500 hover:text-red-700">Delete</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            };
+
+            // AI Image Generator Handler
+            document.getElementById('btn-ai-gen').addEventListener('click', () => {
+                const prompt = document.getElementById('ai-prompt').value.trim();
+                if(!prompt) {
+                    alert("Please enter a description prompt first!");
+                    return;
+                }
+                
+                const btn = document.getElementById('btn-ai-gen');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="inline-block animate-spin mr-1">🌀</span> Generating...';
+                btn.disabled = true;
+
+                // Enhance prompt for premium luxury eCommerce product look
+                const enhancedPrompt = `high end luxury professional product photography of ${prompt}, authentic Indian style, soft studio lighting, sharp focus, e-commerce catalog style, neutral background`;
+                
+                // Generate 4 distinct views using random seeds
+                const front = `https://image.pollinations.ai/p/${encodeURIComponent(enhancedPrompt + ', front view showcase')}?width=600&height=600&nologo=true&seed=${Math.floor(Math.random()*1000)}`;
+                const back = `https://image.pollinations.ai/p/${encodeURIComponent(enhancedPrompt + ', back angle view')}?width=600&height=600&nologo=true&seed=${Math.floor(Math.random()*1000)}`;
+                const side = `https://image.pollinations.ai/p/${encodeURIComponent(enhancedPrompt + ', side profile setup')}?width=600&height=600&nologo=true&seed=${Math.floor(Math.random()*1000)}`;
+                const zoom = `https://image.pollinations.ai/p/${encodeURIComponent(enhancedPrompt + ', macro close-up detail')}?width=600&height=600&nologo=true&seed=${Math.floor(Math.random()*1000)}`;
+                
+                document.getElementById('p-img-front').value = front;
+                document.getElementById('p-img-back').value = back;
+                document.getElementById('p-img-side').value = side;
+                document.getElementById('p-img-zoom').value = zoom;
+                
+                // Previews and loading indicator tracking
+                let loadedCount = 0;
+                const markLoaded = () => {
+                    loadedCount++;
+                    if(loadedCount >= 4) {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    }
+                };
+
+                const prevFront = document.getElementById('prev-front');
+                const prevBack = document.getElementById('prev-back');
+                const prevSide = document.getElementById('prev-side');
+                const prevZoom = document.getElementById('prev-zoom');
+
+                prevFront.onload = markLoaded;
+                prevBack.onload = markLoaded;
+                prevSide.onload = markLoaded;
+                prevZoom.onload = markLoaded;
+
+                prevFront.src = front;
+                prevBack.src = back;
+                prevSide.src = side;
+                prevZoom.src = zoom;
+                
+                document.getElementById('ai-previews').classList.remove('hidden');
+            });
+
+            document.getElementById('add-product-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const sizesInput = document.getElementById('p-sizes').value;
+                const sizes = sizesInput ? sizesInput.split(',').map(s=>s.trim()) : ["2.4", "2.6", "2.8"];
+                const color = document.getElementById('p-color').value.trim() || 'Default';
+                
+                const images = {
+                    [color]: [
+                        document.getElementById('p-img-front').value,
+                        document.getElementById('p-img-back').value,
+                        document.getElementById('p-img-side').value,
+                        document.getElementById('p-img-zoom').value
+                    ]
+                };
+
+                Store.addProduct({
+                    name: document.getElementById('p-name').value,
+                    price: Number(document.getElementById('p-price').value),
+                    discountPrice: Number(document.getElementById('p-discount').value),
+                    category: document.getElementById('p-category').value,
+                    subcategory: document.getElementById('p-sub').value,
+                    color: color,
+                    colors: [color],
+                    sizes: sizes,
+                    images: images,
+                    rating: 5,
+                    reviews: 0
+                });
+                
+                e.target.reset();
+                document.getElementById('ai-previews').classList.add('hidden');
+                renderList();
+            });
+
+            window.deleteProd = (id) => {
+                let p = Store.getProducts().filter(x => x.id !== id);
+                localStorage.setItem('savariya_products', JSON.stringify(p));
+                renderList();
+            };
+
+            window.resetData = () => {
+                if(confirm('Are you sure you want to delete all local storage data?')) {
+                    localStorage.clear();
+                    window.location.reload();
+                }
+            };
+
+            renderList();
+        });
+    </script>
+</body>
+</html>

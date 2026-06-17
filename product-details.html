@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridal Chuda Set - SAVARIYA</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { DEFAULT: '#D4AF37', light: '#F3E5AB', dark: '#AA8C2C', },
+                        rosegold: '#B76E79',
+                        dark: '#1A1A1A',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .img-zoom-container {
+            position: relative;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+        .img-zoom-result {
+            position: absolute;
+            top: 0; left: 105%;
+            width: 100%; height: 100%;
+            border: 1px solid #eee;
+            background-repeat: no-repeat;
+            display: none;
+            z-index: 50;
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .img-zoom-container:hover .img-zoom-result { display: block; }
+        .thumb-active { border: 2px solid var(--gold); opacity: 1 !important; }
+    </style>
+</head>
+<body class="antialiased bg-white flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="w-full bg-white shadow-sm z-50 sticky top-0 py-4">
+        <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-playfair font-bold text-gradient-gold tracking-widest uppercase">Savariya</a>
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="index.html" class="text-dark hover:text-gold text-sm font-medium uppercase tracking-wide">Home</a>
+                <a href="shop.html" class="text-dark hover:text-gold text-sm font-medium uppercase tracking-wide">Shop</a>
+                <a href="cart.html" class="text-dark hover:text-gold text-lg"><i class="fa-solid fa-shopping-bag"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="bg-gray-50 py-3 border-b border-gray-100">
+        <div class="container mx-auto px-4 lg:px-8 text-xs text-gray-500 uppercase tracking-widest">
+            <a href="index.html" class="hover:text-gold">Home</a> <span class="mx-2">/</span> 
+            <a href="shop.html" class="hover:text-gold">Bangles</a> <span class="mx-2">/</span> 
+            <span class="text-dark font-bold">Bridal Chuda Set</span>
+        </div>
+    </div>
+
+    <!-- Product Section -->
+    <main class="container mx-auto px-4 lg:px-8 py-12 flex-grow">
+        <div class="flex flex-col lg:flex-row gap-12">
+            
+            <!-- Gallery -->
+            <div class="w-full lg:w-1/2 flex gap-4">
+                <!-- Vertical Thumbnails -->
+                <div class="w-20 flex flex-col gap-3">
+                    <img src="assets/bridal.png" class="w-full h-24 object-cover cursor-pointer opacity-70 hover:opacity-100 transition-opacity thumb-active rounded border border-gray-200" onclick="changeMainImg(this)">
+                    <img src="assets/glass.png" class="w-full h-24 object-cover cursor-pointer opacity-70 hover:opacity-100 transition-opacity rounded border border-gray-200" onclick="changeMainImg(this)">
+                    <img src="assets/necklace.png" class="w-full h-24 object-cover cursor-pointer opacity-70 hover:opacity-100 transition-opacity rounded border border-gray-200" onclick="changeMainImg(this)">
+                </div>
+                
+                <!-- Main Image -->
+                <div class="flex-1 relative img-zoom-container bg-gray-50 rounded-lg" id="mainImgContainer">
+                    <img src="assets/bridal.png" id="mainImage" class="w-full h-[600px] object-cover rounded-lg" alt="Bridal Chuda">
+                    <!-- Zoom Result Div -->
+                    <div id="zoomResult" class="img-zoom-result rounded-lg hidden lg:block"></div>
+                    <!-- Badges -->
+                    <div class="absolute top-4 left-4 flex flex-col gap-2 z-10">
+                        <span class="bg-gold text-white text-[10px] px-2 py-1 uppercase tracking-widest rounded font-bold">-20% OFF</span>
+                        <span class="bg-dark text-white text-[10px] px-2 py-1 uppercase tracking-widest rounded font-bold">PREMIUM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details -->
+            <div class="w-full lg:w-1/2 flex flex-col">
+                <div class="flex items-center gap-4 mb-2">
+                    <div class="flex text-gold text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span class="text-sm text-gray-500 underline cursor-pointer hover:text-gold">42 Reviews</span>
+                </div>
+                
+                <h1 class="text-3xl lg:text-4xl font-playfair font-bold text-dark mb-2">Bridal Chuda Set</h1>
+                <p class="text-sm text-gray-500 mb-6 uppercase tracking-widest">Brand: Savariya Exclusives</p>
+                
+                <div class="flex items-end gap-4 mb-6 pb-6 border-b border-gray-100">
+                    <span class="text-3xl font-bold text-gold">₹3,499</span>
+                    <span class="text-xl text-gray-400 line-through mb-1">₹4,399</span>
+                    <span class="text-sm text-green-600 font-bold mb-1 border border-green-200 bg-green-50 px-2 py-0.5 rounded">Save ₹900</span>
+                </div>
+
+                <p class="text-gray-600 leading-relaxed mb-8">
+                    Exquisitely crafted Bridal Chuda Set featuring premium materials and intricate gold detailing. Perfect for weddings, this set combines traditional elegance with modern luxury. The glassmorphism packaging ensures a royal unboxing experience.
+                </p>
+
+                <!-- Color Selection -->
+                <div class="mb-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-dark mb-3">Select Color</h3>
+                    <div class="flex gap-3">
+                        <button class="color-btn w-8 h-8 rounded-full bg-red-600 ring-2 ring-offset-2 ring-red-600" data-color="Red" data-img="assets/bridal.png"></button>
+                        <button class="color-btn w-8 h-8 rounded-full bg-pink-400 hover:ring-2 hover:ring-offset-2 hover:ring-pink-400" data-color="Pink" data-img="assets/cosmetics.png"></button>
+                        <button class="color-btn w-8 h-8 rounded-full bg-green-600 hover:ring-2 hover:ring-offset-2 hover:ring-green-600" data-color="Green" data-img="assets/glass.png"></button>
+                        <button class="color-btn w-8 h-8 rounded-full bg-yellow-400 hover:ring-2 hover:ring-offset-2 hover:ring-yellow-400" data-color="Yellow" data-img="assets/necklace.png"></button>
+                        <button class="color-btn w-8 h-8 rounded-full bg-[#800000] hover:ring-2 hover:ring-offset-2 hover:ring-[#800000]" data-color="Maroon" data-img="assets/lipstick.png"></button>
+                    </div>
+                </div>
+
+                <!-- Size Selection -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-dark">Select Size</h3>
+                        <a href="#" class="text-xs text-gold underline hover:text-dark">Size Guide</a>
+                    </div>
+                    <div class="flex gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="size" class="peer sr-only" value="2.4">
+                            <div class="w-12 h-10 border border-gray-200 rounded flex items-center justify-center text-sm font-medium text-gray-600 peer-checked:bg-gold peer-checked:text-white peer-checked:border-gold hover:border-gold transition-colors">2.4</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="size" class="peer sr-only" value="2.6" checked>
+                            <div class="w-12 h-10 border border-gray-200 rounded flex items-center justify-center text-sm font-medium text-gray-600 peer-checked:bg-gold peer-checked:text-white peer-checked:border-gold hover:border-gold transition-colors">2.6</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="size" class="peer sr-only" value="2.8">
+                            <div class="w-12 h-10 border border-gray-200 rounded flex items-center justify-center text-sm font-medium text-gray-600 peer-checked:bg-gold peer-checked:text-white peer-checked:border-gold hover:border-gold transition-colors">2.8</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Action Area -->
+                <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                    <!-- Quantity -->
+                    <div class="flex items-center border border-gray-300 rounded overflow-hidden w-32 h-12">
+                        <button class="w-10 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 hover:text-gold" onclick="updateQty(-1)"><i class="fa-solid fa-minus text-xs"></i></button>
+                        <input type="text" id="qtyInput" value="1" class="w-full h-full text-center font-bold text-dark border-none focus:outline-none" readonly>
+                        <button class="w-10 h-full flex items-center justify-center text-gray-600 hover:bg-gray-100 hover:text-gold" onclick="updateQty(1)"><i class="fa-solid fa-plus text-xs"></i></button>
+                    </div>
+                    
+                    <button onclick="addToCartFromDetails()" class="flex-1 btn-gold rounded text-sm font-bold uppercase tracking-widest h-12 shadow-lg hover:shadow-xl transition-shadow flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+                    </button>
+                    
+                    <button onclick="toggleWishlistFromDetails()" class="w-12 h-12 border border-gray-300 rounded flex items-center justify-center text-gray-500 hover:text-rosegold hover:border-rosegold transition-colors">
+                        <i class="fa-regular fa-heart text-xl"></i>
+                    </button>
+                </div>
+                <button onclick="buyNowFromDetails()" class="w-full bg-dark text-white rounded text-sm font-bold uppercase tracking-widest h-12 hover:bg-gray-800 transition-colors mb-8">
+                    Buy It Now
+                </button>
+
+                <!-- Features Accordion (Static) -->
+                <div class="border-t border-gray-100 pt-6">
+                    <div class="flex items-center gap-3 text-sm text-gray-600 mb-3"><i class="fa-solid fa-truck-fast text-gold text-lg w-6"></i> Free shipping on orders over ₹1000</div>
+                    <div class="flex items-center gap-3 text-sm text-gray-600 mb-3"><i class="fa-solid fa-rotate-left text-gold text-lg w-6"></i> 7 Days Return Policy</div>
+                    <div class="flex items-center gap-3 text-sm text-gray-600"><i class="fa-solid fa-shield-halved text-gold text-lg w-6"></i> 100% Secure Checkout</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div class="mt-24 mb-12">
+            <h2 class="text-3xl font-playfair font-bold text-dark mb-8 text-center">Related Products</h2>
+            <div id="related-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-20 pb-10 relative overflow-hidden mt-auto">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 border-b border-white/10 pb-16">
+                
+                <!-- Company Info -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="text-3xl font-playfair text-gradient-gold mb-6 uppercase tracking-widest">Savariya</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Your ultimate destination for premium luxury bangles, exclusive cosmetics, and elegant bridal collections. We bring tradition and modern grace together.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full border border-gold text-gold flex items-center justify-center hover:bg-gold hover:text-dark transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-gold text-gold flex items-center justify-center hover:bg-gold hover:text-dark transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-gold text-gold flex items-center justify-center hover:bg-gold hover:text-dark transition-all"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="font-playfair text-xl mb-6 text-white tracking-wider">Quick Links</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Store Locator</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Track Order</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Policies -->
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="font-playfair text-xl mb-6 text-white tracking-wider">Policies</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-gold transition-colors">Shipping Policy</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Return & Exchange</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-gold transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <h3 class="font-playfair text-xl mb-6 text-white tracking-wider">Newsletter</h3>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <form class="flex flex-col gap-3">
+                        <input type="email" placeholder="Enter your email" class="bg-white/5 border border-white/20 text-white px-4 py-3 rounded-lg focus:outline-none focus:border-gold transition-colors text-sm">
+                        <button type="button" class="btn-gold py-3 rounded-lg text-sm font-bold tracking-widest uppercase">Subscribe</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Savariya Bangles & Novelty. All Rights Reserved.</p>
+                <div class="flex items-center gap-4 mt-4 md:mt-0 text-xl">
+                    <i class="fa-brands fa-cc-visa hover:text-white transition-colors cursor-pointer"></i>
+                    <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors cursor-pointer"></i>
+                    <i class="fa-brands fa-cc-stripe hover:text-white transition-colors cursor-pointer"></i>
+                    <i class="fa-brands fa-cc-paypal hover:text-white transition-colors cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="store.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('id');
+        const products = Store.getProducts();
+        
+        // Find product or default to first
+        let product = products.find(p => p.id === productId) || products[0];
+
+        // Selections
+        let selectedColor = product.color || 'Default';
+        let selectedSize = null; // Enforce size selection
+
+        // Page Render Logic
+        document.title = `${product.name} | SAVARIYA BANGLES & NOVELTY`;
+
+        const renderDetailsPage = () => {
+            // Main image
+            let mainImgSrc = '';
+            if (product.images) {
+                if (Array.isArray(product.images)) {
+                    mainImgSrc = product.images[0];
+                } else if (typeof product.images === 'object') {
+                    const firstColorKey = Object.keys(product.images)[0];
+                    selectedColor = firstColorKey;
+                    mainImgSrc = product.images[firstColorKey][0];
+                }
+            }
+            document.getElementById('mainImage').src = mainImgSrc;
+            document.getElementById('mainImage').alt = product.name;
+
+            // Breadcrumbs
+            const breadcrumbCat = document.querySelector('.container.mx-auto.px-4.lg\\:px-8.text-xs.text-gray-500 a[href="shop.html"]');
+            if (breadcrumbCat) {
+                breadcrumbCat.textContent = product.category;
+                breadcrumbCat.href = product.category.toLowerCase().includes('glass') ? 'glass-bangles.html' : 
+                                     product.category.toLowerCase().includes('bridal') ? 'bridal-chuda.html' : 
+                                     product.category.toLowerCase().includes('cosm') ? 'cosmetics.html' : 'jewellery.html';
+            }
+            const breadcrumbName = document.querySelector('.container.mx-auto.px-4.lg\\:px-8.text-xs.text-gray-500 span.text-dark');
+            if (breadcrumbName) breadcrumbName.textContent = product.name;
+
+            // Name & category
+            const nameH1 = document.querySelector('h1.text-3xl');
+            if (nameH1) nameH1.textContent = product.name;
+            const categoryP = document.querySelector('p.text-sm.text-gray-500');
+            if (categoryP) categoryP.textContent = `Category: ${product.category} | Subcategory: ${product.subcategory}`;
+
+            // Price
+            const priceDiv = document.querySelector('div.flex.items-end.gap-4.mb-6');
+            if (priceDiv) {
+                if (product.discountPrice < product.price) {
+                    const savings = product.price - product.discountPrice;
+                    priceDiv.innerHTML = `
+                        <span class="text-3xl font-bold text-gold">₹${product.discountPrice}</span>
+                        <span class="text-xl text-gray-400 line-through mb-1">₹${product.price}</span>
+                        <span class="text-sm text-green-600 font-bold mb-1 border border-green-200 bg-green-50 px-2 py-0.5 rounded">Save ₹${savings}</span>
+                    `;
+                } else {
+                    priceDiv.innerHTML = `<span class="text-3xl font-bold text-gold">₹${product.price}</span>`;
+                }
+            }
+
+            // Description
+            const descP = document.querySelector('p.text-gray-600');
+            if (descP) descP.textContent = product.description;
+
+            // Thumbnails
+            const thumbContainer = document.querySelector('.w-20.flex.flex-col.gap-3');
+            if (thumbContainer && product.images) {
+                thumbContainer.innerHTML = '';
+                const activeImages = Array.isArray(product.images) ? product.images : (typeof product.images === 'object' ? (product.images[selectedColor] || Object.values(product.images)[0]) : []);
+                activeImages.forEach((imgUrl, idx) => {
+                    thumbContainer.innerHTML += `
+                        <img src="${imgUrl}" class="w-full h-24 object-cover cursor-pointer opacity-70 hover:opacity-100 transition-opacity ${idx === 0 ? 'thumb-active' : ''} rounded border border-gray-200" onclick="changeMainImg(this)">
+                    `;
+                });
+            }
+
+            // Colors list
+            const colorContainer = document.querySelector('.color-btn').parentElement;
+            if (colorContainer) {
+                colorContainer.innerHTML = '';
+                const cols = product.colors || [product.color];
+                cols.forEach((col, idx) => {
+                    let colHex = '#D4AF37'; // Fallback gold
+                    if (col.toLowerCase() === 'red') colHex = '#DC2626';
+                    else if (col.toLowerCase() === 'pink') colHex = '#F472B6';
+                    else if (col.toLowerCase() === 'green') colHex = '#16A34A';
+                    else if (col.toLowerCase() === 'yellow') colHex = '#FACC15';
+                    else if (col.toLowerCase() === 'maroon') colHex = '#800000';
+                    else if (col.toLowerCase() === 'gold') colHex = '#D4AF37';
+                    else if (col.toLowerCase() === 'silver') colHex = '#C0C0C0';
+                    else if (col.toLowerCase() === 'black') colHex = '#000000';
+                    
+                    const imgUrl = product.images && !Array.isArray(product.images) && typeof product.images === 'object' ? product.images[col][0] : mainImgSrc;
+
+                    colorContainer.innerHTML += `
+                        <button class="color-btn w-8 h-8 rounded-full border border-gray-300 hover:ring-2 hover:ring-offset-2 transition-all ${idx === 0 ? 'ring-2 ring-offset-2' : ''}" 
+                                style="background-color: ${colHex}" 
+                                data-color="${col}" 
+                                data-img="${imgUrl}"
+                                onclick="selectColorBtn(this, '${col}', '${imgUrl}')">
+                        </button>
+                    `;
+                });
+            }
+
+            // Sizes list
+            const sizeContainer = document.querySelector('input[name="size"]').parentElement.parentElement;
+            if (sizeContainer) {
+                sizeContainer.innerHTML = '';
+                const sizes = product.sizes || ['Standard'];
+                sizes.forEach(sz => {
+                    sizeContainer.innerHTML += `
+                        <label class="cursor-pointer">
+                            <input type="radio" name="size" class="peer sr-only" value="${sz}">
+                            <div class="w-12 h-10 border border-gray-200 rounded flex items-center justify-center text-sm font-medium text-gray-600 peer-checked:bg-gold peer-checked:text-white peer-checked:border-gold hover:border-gold transition-colors">${sz}</div>
+                        </label>
+                    `;
+                });
+
+                // Attach listeners
+                document.querySelectorAll('input[name="size"]').forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        selectedSize = e.target.value;
+                    });
+                });
+            }
+
+            renderRelatedProducts();
+        };
+
+        window.selectColorBtn = (btn, col, imgUrl) => {
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-2'));
+            btn.classList.add('ring-2', 'ring-offset-2');
+            selectedColor = col;
+            document.getElementById('mainImage').src = imgUrl;
+
+            // Re-render thumbnails for the selected color
+            const thumbContainer = document.querySelector('.w-20.flex.flex-col.gap-3');
+            if (thumbContainer && !Array.isArray(product.images) && typeof product.images === 'object' && product.images[col]) {
+                thumbContainer.innerHTML = '';
+                product.images[col].forEach((img, idx) => {
+                    thumbContainer.innerHTML += `
+                        <img src="${img}" class="w-full h-24 object-cover cursor-pointer opacity-70 hover:opacity-100 transition-opacity ${idx === 0 ? 'thumb-active' : ''} rounded border border-gray-200" onclick="changeMainImg(this)">
+                    `;
+                });
+            }
+
+            if(window.innerWidth > 1024) imageZoom("mainImage", "zoomResult");
+        };
+
+        function addToCartFromDetails() {
+            if (!selectedSize) {
+                alert("Please select a size first!");
+                return;
+            }
+            const qty = parseInt(document.getElementById('qtyInput').value);
+            Store.addToCart(product, qty, selectedSize, selectedColor);
+            alert("Added " + qty + " item(s) to Cart!");
+        }
+
+        function buyNowFromDetails() {
+            if (!selectedSize) {
+                alert("Please select a size first!");
+                return;
+            }
+            const qty = parseInt(document.getElementById('qtyInput').value);
+            Store.addToCart(product, qty, selectedSize, selectedColor);
+            window.location.href = "checkout.html";
+        }
+
+        function toggleWishlistFromDetails() {
+            const added = Store.addToWishlist(product);
+            if(added) alert('Added to Wishlist!');
+            else alert('Product is already in your wishlist.');
+        }
+
+        // Render Related Products
+        function renderRelatedProducts() {
+            const grid = document.getElementById('related-products-grid');
+            if(!grid) return;
+            
+            // Prioritize same category, excluding current product, showing up to 30 items
+            const displayProds = [...products]
+                .filter(p => p.id !== product.id)
+                .sort((a, b) => {
+                    if (a.category === product.category && b.category !== product.category) return -1;
+                    if (a.category !== product.category && b.category === product.category) return 1;
+                    return 0;
+                })
+                .slice(0, 30);
+            
+            let html = '';
+            displayProds.forEach(p => {
+                let img = '';
+                if (p.images) {
+                    if (Array.isArray(p.images)) {
+                        img = p.images[0];
+                    } else if (typeof p.images === 'object') {
+                        const firstColorKey = Object.keys(p.images)[0];
+                        img = p.images[firstColorKey][0];
+                    }
+                }
+                html += `
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition-shadow">
+                    <div class="relative h-64 bg-gray-100 overflow-hidden">
+                        <img src="${img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-5">
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">${p.category}</p>
+                        <h3 class="font-playfair font-bold text-dark mb-1 truncate text-sm">${p.name}</h3>
+                        <div class="flex justify-between items-center mt-3">
+                            <span class="text-gold font-bold text-sm">₹${p.discountPrice}</span>
+                            <a href="product-details.html?id=${p.id}" class="text-xs text-dark font-semibold border-b border-dark hover:text-gold hover:border-gold transition-colors">View Details</a>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            grid.innerHTML = html;
+        }
+
+        // Quantity Logic
+        function updateQty(change) {
+            const input = document.getElementById('qtyInput');
+            let val = parseInt(input.value) + change;
+            if (val >= 1) input.value = val;
+        }
+
+        // Image Change Logic
+        function changeMainImg(thumb) {
+            document.querySelectorAll('.thumb-active').forEach(el => el.classList.remove('thumb-active'));
+            thumb.classList.add('thumb-active');
+            
+            const mainImg = document.getElementById('mainImage');
+            mainImg.src = thumb.src;
+            
+            imageZoom("mainImage", "zoomResult");
+        }
+
+        // Image Zoom Logic
+        function imageZoom(imgID, resultID) {
+            var img, lens, result, cx, cy;
+            img = document.getElementById(imgID);
+            result = document.getElementById(resultID);
+            
+            const oldLens = document.querySelector('.img-zoom-lens');
+            if (oldLens) oldLens.remove();
+
+            lens = document.createElement("DIV");
+            lens.setAttribute("class", "img-zoom-lens absolute border border-gold/50 cursor-crosshair");
+            lens.style.width = "100px"; lens.style.height = "100px";
+            lens.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+            
+            img.parentElement.insertBefore(lens, img);
+            
+            cx = result.offsetWidth / lens.offsetWidth;
+            cy = result.offsetHeight / lens.offsetHeight;
+            
+            result.style.backgroundImage = "url('" + img.src + "')";
+            result.style.backgroundSize = (img.width * cx) + "px " + (img.height * cy) + "px";
+            
+            lens.addEventListener("mousemove", moveLens);
+            img.addEventListener("mousemove", moveLens);
+            lens.addEventListener("touchmove", moveLens);
+            img.addEventListener("touchmove", moveLens);
+            
+            function moveLens(e) {
+                var pos, x, y;
+                e.preventDefault();
+                pos = getCursorPos(e);
+                x = pos.x - (lens.offsetWidth / 2);
+                y = pos.y - (lens.offsetHeight / 2);
+                if (x > img.width - lens.offsetWidth) {x = img.width - lens.offsetWidth;}
+                if (x < 0) {x = 0;}
+                if (y > img.height - lens.offsetHeight) {y = img.height - lens.offsetHeight;}
+                if (y < 0) {y = 0;}
+                lens.style.left = x + "px";
+                lens.style.top = y + "px";
+                result.style.backgroundPosition = "-" + (x * cx) + "px -" + (y * cy) + "px";
+            }
+            function getCursorPos(e) {
+                var a, x = 0, y = 0;
+                e = e || window.event;
+                a = img.getBoundingClientRect();
+                x = e.pageX - a.left;
+                y = e.pageY - a.top;
+                x = x - window.pageXOffset;
+                y = y - window.pageYOffset;
+                return {x : x, y : y};
+            }
+        }
+        
+        // Init details on load
+        window.addEventListener('load', () => {
+            renderDetailsPage();
+            if(window.innerWidth > 1024) {
+                imageZoom("mainImage", "zoomResult");
+            }
+        });
+    </script>
+</body>
+</html>

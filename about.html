@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Savariya Bangles & Novelty</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#D4AF37',
+                        rosegold: '#B76E79',
+                        dark: '#1A1A1A',
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#FCFBFA] text-dark min-h-screen flex flex-col pt-0">
+    <!-- Header -->
+    <header class="w-full bg-white shadow-sm z-50 sticky top-0 py-4"></header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 lg:px-8 py-12">
+        <div class="max-w-4xl mx-auto space-y-16">
+            <div class="text-center">
+                <h1 class="text-5xl font-playfair font-bold text-dark mb-6">The Savariya Legacy</h1>
+                <p class="text-gold font-medium uppercase tracking-widest text-xs mb-8">Crafting Memories Since 2010</p>
+                <div class="h-px bg-gold/20 max-w-xs mx-auto"></div>
+            </div>
+
+            <!-- Intro Image & Text -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="assets/kashmiri_glass_bangles_1781258961337.png" class="rounded-2xl shadow-2xl border border-gold/10 w-full h-[380px] object-cover" alt="Heritage">
+                </div>
+                <div class="space-y-6">
+                    <h2 class="font-playfair text-3xl font-bold text-dark font-semibold">Tradition Meets Modern Elegance</h2>
+                    <p class="text-gray-500 text-sm leading-relaxed">Savariya Bangles & Novelty began in 2010 with a singular vision: to preserve the delicate art of premium Indian bangles while adapting them for the modern global style. Each of our handcrafted kashmiri glass, silk thread, and rajwadi bridal bangles tells a story of meticulous artisanship.</p>
+                    <p class="text-gray-500 text-sm leading-relaxed">From selected glass raw materials to gold ghungroo kadas, we offer unmatched quality that celebrates special moments and transitions gracefully from family heirloom to e-commerce statements.</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-6 text-center border-y border-gold/20 py-10 my-12">
+                <div>
+                    <div class="text-4xl md:text-5xl font-playfair font-bold text-gold">10K+</div>
+                    <div class="text-[10px] md:text-xs text-gray-400 font-bold uppercase tracking-wider mt-2">Happy Customers</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-playfair font-bold text-gold">500+</div>
+                    <div class="text-[10px] md:text-xs text-gray-400 font-bold uppercase tracking-wider mt-2">Exclusive Designs</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-playfair font-bold text-gold">15+</div>
+                    <div class="text-[10px] md:text-xs text-gray-400 font-bold uppercase tracking-wider mt-2">Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer></footer>
+
+    <script src="store.js"></script>
+</body>
+</html>
